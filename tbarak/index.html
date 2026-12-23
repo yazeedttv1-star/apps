@@ -260,36 +260,7 @@
 </head>
 <body>
 
-  <section id="lockScreen" class="screen active">
-    <div class="lock-top">
-      <h1 class="title-main">في سما معمولة<br />ليكي يا تبارك</h1>
-      <svg class="moon" viewBox="0 0 100 100" width="74" height="74" aria-hidden="true">
-        <defs>
-          <mask id="moonCut">
-            <rect width="100" height="100" fill="black" />
-            <circle cx="46" cy="50" r="40" fill="white" />
-            <circle cx="63" cy="43" r="35" fill="black" />
-          </mask>
-        </defs>
-        <circle cx="46" cy="50" r="40" fill="#fbbf24" mask="url(#moonCut)" />
-      </svg>
-    </div>
-
-    <div class="lock-box">
-      <input
-        id="passwordInput"
-        class="password-input"
-        type="password"
-        inputmode="numeric"
-        placeholder="الباسورد"
-        autocomplete="off"
-      />
-      <button id="unlockBtn" class="btn-gold" type="button">افتحي السما</button>
-      <div id="errorMsg" class="error-msg"></div>
-    </div>
-  </section>
-
-  <section id="skyScreen" class="screen">
+  <section id="skyScreen" class="screen active">
     <div class="sky-header">
       <h1>نوّري نجومنا يا تبارك</h1>
       <div id="counterText" class="counter">0 من 10</div>
@@ -323,7 +294,6 @@
   </section>
 
   <script>
-    const PASSCODE = "2582007";
 
     const starsData = [
       { left: "50%", top: "24%", msg: "وجودك في حياتي أحلى صدفة يا تبارك ❤️" },
@@ -344,11 +314,7 @@
       </svg>
     `;
 
-    const lockScreen = document.getElementById("lockScreen");
     const skyScreen = document.getElementById("skyScreen");
-    const passwordInput = document.getElementById("passwordInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const errorMsg = document.getElementById("errorMsg");
 
     const heartSky = document.getElementById("heartSky");
     const heartFill = document.getElementById("heartFill");
@@ -360,20 +326,6 @@
     const litSet = new Set();
     const buttons = [];
 
-    function unlock() {
-      if (passwordInput.value.trim() === PASSCODE) {
-        errorMsg.textContent = "";
-        lockScreen.classList.remove("active");
-        skyScreen.classList.add("active");
-      } else {
-        errorMsg.textContent = "الباسورد غلط، جرّبي تاني";
-      }
-    }
-
-    unlockBtn.addEventListener("click", unlock);
-    passwordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
-    });
 
     function updateHints() {
       buttons.forEach((btn, idx) => {
