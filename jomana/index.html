@@ -3,435 +3,334 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>في سما معمولة ليكم يا صحباتي — من جومانا</title>
+  <title>نوّر نجومنا</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Cairo', sans-serif;
     }
 
     body {
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      color: #f8fafc;
-      background: linear-gradient(180deg, #0b0718 0%, #1d123b 52%, #4c1d4f 100%);
+      background: linear-gradient(180deg, #0b0c26 0%, #1c1238 55%, #3d1d4a 100%);
+      color: #ffffff;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      align-items: center;
       overflow-x: hidden;
+      text-align: center;
+      padding: 20px;
     }
 
     .screen {
       width: 100%;
-      max-width: 430px;
-      min-height: 82vh;
+      max-width: 400px;
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      gap: 24px;
-      padding: 18px 8px;
+      animation: fadeIn 0.8s ease;
     }
 
     .screen.active {
       display: flex;
-      animation: fadeIn 0.45s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .lock-top {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .title-main {
-      font-size: 1.65rem;
-      line-height: 1.5;
-      font-weight: 800;
-    }
-
+    /* شاشة الدخول */
     .moon {
-      font-size: 4.2rem;
-      filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.55));
-      user-select: none;
+      font-size: 72px;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 100, 0.5));
     }
 
-    .lock-box {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 40px;
-    }
-
-    .password-input {
-      width: 82%;
-      max-width: 290px;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      background: #f8fafc;
-      color: #1e1b4b;
-      font-size: 1.15rem;
-      font-weight: 700;
-      text-align: center;
-      outline: none;
-    }
-
-    .password-input::placeholder {
-      color: #94a3b8;
-      font-weight: 500;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #1e1b4b;
+    .pass-input {
+      width: 240px;
+      padding: 12px 20px;
+      border-radius: 30px;
       border: none;
-      border-radius: 999px;
-      padding: 13px 34px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      outline: none;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 2px;
+      background: #ffffff;
+      color: #1c1238;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
 
-    .btn-gold:active {
-      transform: scale(0.96);
+    .btn {
+      background: #f5c65b;
+      color: #1c1238;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(245, 198, 91, 0.35);
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(245, 198, 91, 0.55);
     }
 
     .error-msg {
-      min-height: 24px;
-      color: #fda4af;
-      font-size: 0.95rem;
-      font-weight: 600;
+      color: #ff8a8a;
+      font-size: 13px;
+      margin-top: 12px;
+      min-height: 20px;
     }
 
-    .sky-header {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .sky-header h1 {
-      font-size: 1.7rem;
-      font-weight: 800;
+    /* شاشة النجوم */
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .counter {
-      font-size: 1.05rem;
-      color: #e2e8f0;
-      opacity: 0.92;
+      font-size: 15px;
+      color: #dcd6f7;
+      margin-bottom: 18px;
     }
 
-    .heart-sky {
+    .heart-box {
       position: relative;
-      width: 330px;
-      max-width: 100%;
-      height: 310px;
-      margin: 6px auto;
+      width: 300px;
+      height: 270px;
+      margin-bottom: 24px;
     }
 
-    .heart-fill {
+    .heart-svg {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.9s ease;
     }
 
-    .heart-fill.show {
-      opacity: 1;
+    .heart-shape {
+      fill: rgba(145, 38, 72, 0);
+      stroke: rgba(245, 198, 91, 0);
+      stroke-width: 2;
+      transition: fill 1.2s ease, stroke 1.2s ease;
     }
 
-    .star-btn {
+    .heart-shape.completed {
+      fill: rgba(145, 38, 72, 0.42);
+      stroke: #f5c65b;
+      filter: drop-shadow(0 0 8px rgba(245, 198, 91, 0.6));
+    }
+
+    .star {
       position: absolute;
       transform: translate(-50%, -50%);
-      -webkit-transform: translate(-50%, -50%);
-      width: 56px;
-      height: 56px;
-      border: none;
-      background: transparent;
-      padding: 0;
-      margin: 0;
-      -webkit-appearance: none;
-      appearance: none;
+      font-size: 26px;
+      color: #4f4c69;
       cursor: pointer;
-      display: -webkit-box;
-      display: flex;
-      -webkit-box-align: center;
-      align-items: center;
-      -webkit-box-pack: center;
-      justify-content: center;
-      transition: transform 0.25s ease;
+      transition: transform 0.3s, color 0.4s, text-shadow 0.4s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .star-btn svg {
-      width: 42px;
-      height: 42px;
-      display: block;
-      fill: rgba(255, 255, 255, 0.42);
-      stroke: rgba(255, 255, 255, 0.85);
-      stroke-width: 1.6;
-      transition: fill 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+    .star:hover {
+      transform: translate(-50%, -50%) scale(1.2);
     }
 
-    .star-btn.lit svg {
-      fill: #fbbf24;
-      stroke: #fde68a;
-      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95));
-      transform: scale(1.12);
+    .star.lit {
+      color: #ffd166;
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.9), 0 0 24px rgba(255, 209, 102, 0.5);
+      transform: translate(-50%, -50%) scale(1.1);
     }
 
-    .star-btn.next-hint:not(.lit) svg {
-      animation: pulseStar 1.5s infinite ease-in-out;
-    }
-
-    @keyframes pulseStar {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35)); }
-      50% { transform: scale(1.14); filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8)); }
-    }
-
-    .message-area {
-      min-height: 155px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 0 8px;
-    }
-
-    .star-message {
-      font-size: 1.25rem;
-      line-height: 1.7;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .finale-box {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      animation: fadeIn 0.5s ease;
-    }
-
-    .finale-box.show {
-      display: flex;
-    }
-
-    .finale-sub {
-      font-size: 1.05rem;
-      color: #fde68a;
-    }
-
-    .finale-question {
-      font-size: 1.38rem;
-      line-height: 1.65;
-      font-weight: 800;
-    }
-
-    .choices {
-      display: flex;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .final-wish {
-      display: none;
-      font-size: 1.48rem;
+    .message-text {
+      font-size: 17px;
+      color: #f3efff;
+      min-height: 56px;
       line-height: 1.6;
-      font-weight: 900;
-      color: #fef08a;
-      text-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
-      animation: fadeIn 0.5s ease;
+      padding: 0 10px;
+      margin-bottom: 18px;
+      transition: opacity 0.4s ease;
     }
 
-    .final-wish.show {
-      display: block;
+    /* القسم النهائي */
+    .final-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeIn 1s ease;
+      margin-top: 8px;
+    }
+
+    .final-section.show {
+      display: flex;
+    }
+
+    .final-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .final-sub {
+      font-size: 15px;
+      color: #e2daf8;
+      margin-bottom: 6px;
+    }
+
+    .choice-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .final-answer {
+      display: none;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff4d6d;
+      margin-top: 10px;
+      animation: fadeIn 0.6s ease;
     }
   </style>
 </head>
 <body>
 
-  <section id="lockScreen" class="screen active">
-    <div class="lock-top">
-      <h1 class="title-main">في سما معمولة<br />ليكم يا صحباتي</h1>
-      <svg class="moon" viewBox="0 0 100 100" width="74" height="74" aria-hidden="true">
-        <defs>
-          <mask id="moonCut">
-            <rect width="100" height="100" fill="black" />
-            <circle cx="46" cy="50" r="40" fill="white" />
-            <circle cx="63" cy="43" r="35" fill="black" />
-          </mask>
-        </defs>
-        <circle cx="46" cy="50" r="40" fill="#fbbf24" mask="url(#moonCut)" />
+  <!-- الشاشة الأولى: كلمة السر -->
+  <div id="lockScreen" class="screen active">
+    <div class="moon">🌙</div>
+    <input type="text" id="passwordInput" class="pass-input" placeholder="••••" inputmode="numeric" />
+    <button class="btn" onclick="checkPassword()">افتح السما</button>
+    <div id="errorMsg" class="error-msg"></div>
+  </div>
+
+  <!-- الشاشة الثانية: النجوم -->
+  <div id="starsScreen" class="screen">
+    <h1>نوّر نجومنا</h1>
+    <div id="counter" class="counter">0 من 10</div>
+
+    <div class="heart-box" id="heartBox">
+      <svg class="heart-svg" viewBox="0 0 300 270">
+        <polygon id="heartPolygon" class="heart-shape"
+          points="150,70 198,35 245,48 265,102 225,175 150,235 75,175 35,102 55,48 102,35" />
       </svg>
     </div>
 
-    <div class="lock-box">
-      <input
-        id="passwordInput"
-        class="password-input"
-        type="password"
-        inputmode="numeric"
-        placeholder="الباسورد"
-        autocomplete="off"
-      />
-      <button id="unlockBtn" class="btn-gold" type="button">افتحوا السما</button>
-      <div id="errorMsg" class="error-msg"></div>
-    </div>
-  </section>
+    <div id="messageText" class="message-text">اضغط على أي نجمة عشان تنوّرها ✨</div>
 
-  <section id="skyScreen" class="screen">
-    <div class="sky-header">
-      <h1>نوّري نجومنا</h1>
-      <div id="counterText" class="counter">0 من 10</div>
-    </div>
-
-    <div id="heartSky" class="heart-sky">
-      <svg class="heart-fill" id="heartFill" viewBox="0 0 330 310">
-        <path
-          d="M165 276 C165 276 42 195 42 108 C42 62 78 34 115 34 C140 34 157 48 165 66 C173 48 190 34 215 34 C252 34 288 62 288 108 C288 195 165 276 165 276 Z"
-          fill="rgba(190, 24, 93, 0.34)"
-          stroke="rgba(251, 191, 36, 0.55)"
-          stroke-width="2"
-        />
-      </svg>
-    </div>
-
-    <div class="message-area">
-      <p id="starMessage" class="star-message">دوسوا على النجوم عشان تنوّروا السما</p>
-
-      <div id="finaleBox" class="finale-box">
-        <div class="finale-sub">لكم يا صحباتي، من جومانا ❤️</div>
-        <div class="finale-question">من بين كل النجوم، إنتو أحلى نجوم ❤️<br />سنة 2027 لينا سوا؟</div>
-        <div class="choices">
-          <button class="btn-gold answer-btn" type="button">أكيد</button>
-          <button class="btn-gold answer-btn" type="button">طبعًا</button>
+    <div id="finalSection" class="final-section">
+      <div class="final-title">من بين كل النجوم،<br>اخترتك إنت ❤️</div>
+      <div id="questionArea">
+        <div class="final-sub">سنة 2027 لينا سوا؟</div>
+        <div class="choice-btns">
+          <button class="btn" onclick="showFinalAnswer()">أكيد</button>
+          <button class="btn" onclick="showFinalAnswer()">طبعاً</button>
         </div>
       </div>
-
-      <div id="finalWish" class="final-wish">كل سنة وإحنا سوا يا بنات ❤️<br />من جومانا</div>
+      <div id="finalAnswer" class="final-answer">كل سنة وإحنا سوا ❤️</div>
     </div>
-  </section>
+  </div>
 
   <script>
-    const PASSCODE = "2027";
+    const SECRET_CODE = "2027";
 
-    const starsData = [
-      { left: "50%", top: "24%", msg: "وجودكم في حياتي أحلى صدفة ❤️" },
-      { left: "66%", top: "14%", msg: "ضحكتكم بتخلّي يومي أحلى." },
-      { left: "82%", top: "23%", msg: "إنتو مش بس صحباتي، إنتو راحتي." },
-      { left: "88%", top: "44%", msg: "مهما الدنيا تتغير، نفسي نفضل سوا." },
-      { left: "76%", top: "64%", msg: "كل لحظة معاكم ليها معنى." },
-      { left: "50%", top: "88%", msg: "بحب تفاصيلكم الصغيرة قبل الكبيرة." },
-      { left: "24%", top: "64%", msg: "إنتو أجمل حاجة حصلتلي." },
-      { left: "12%", top: "44%", msg: "نفسي نعيش ذكريات كتير سوا." },
-      { left: "18%", top: "23%", msg: "اختياري ليكم بيتجدد كل يوم." },
-      { left: "34%", top: "14%", msg: "بحبكم يا بنات، من جومانا ❤️" }
+    // إحداثيات النجوم العشرة على شكل قلب
+    const starPositions = [
+      { x: 150, y: 70 },
+      { x: 198, y: 35 },
+      { x: 245, y: 48 },
+      { x: 265, y: 102 },
+      { x: 225, y: 175 },
+      { x: 150, y: 235 },
+      { x: 75,  y: 175 },
+      { x: 35,  y: 102 },
+      { x: 55,  y: 48 },
+      { x: 102, y: 35 }
     ];
 
-    const starSvg = `
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
-      </svg>
-    `;
+    const messages = [
+      "أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقى يومي كله",
+      "ضحكتك بتصلّح أي يوم وحش",
+      "بحب إنك فاكر تفاصيلي الصغيرة",
+      "حتى سكوتنا سوا حلو",
+      "إنت أول حد عايز أحكيله",
+      "معاك بحس إني في بيتي",
+      "خناقاتنا بتخلص، وإحنا لأ",
+      "لسه بفرح لما اسمك يظهر على موبايلي",
+      "عايز أعمل معاك ذكريات أكتر",
+      "ولو الزمن رجع، هختارك تاني"
+    ];
 
-    const lockScreen = document.getElementById("lockScreen");
-    const skyScreen = document.getElementById("skyScreen");
-    const passwordInput = document.getElementById("passwordInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const errorMsg = document.getElementById("errorMsg");
+    let litCount = 0;
 
-    const heartSky = document.getElementById("heartSky");
-    const heartFill = document.getElementById("heartFill");
-    const counterText = document.getElementById("counterText");
-    const starMessage = document.getElementById("starMessage");
-    const finaleBox = document.getElementById("finaleBox");
-    const finalWish = document.getElementById("finalWish");
-
-    const litSet = new Set();
-    const buttons = [];
-
-    function unlock() {
-      if (passwordInput.value.trim() === PASSCODE) {
-        errorMsg.textContent = "";
-        lockScreen.classList.remove("active");
-        skyScreen.classList.add("active");
+    function checkPassword() {
+      const val = document.getElementById("passwordInput").value.trim();
+      const err = document.getElementById("errorMsg");
+      if (val === SECRET_CODE) {
+        document.getElementById("lockScreen").classList.remove("active");
+        document.getElementById("starsScreen").classList.add("active");
+        err.textContent = "";
       } else {
-        errorMsg.textContent = "الباسورد غلط، جرّبوا تاني";
+        err.textContent = "جرب السنة اللي مستنيينها (2027)";
       }
     }
 
-    unlockBtn.addEventListener("click", unlock);
-    passwordInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
+    document.getElementById("passwordInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPassword();
     });
 
-    function updateHints() {
-      buttons.forEach((btn, idx) => {
-        btn.classList.toggle("next-hint", idx === litSet.size);
-      });
-    }
+    // إنشاء النجوم
+    const heartBox = document.getElementById("heartBox");
+    starPositions.forEach((pos, index) => {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.innerHTML = "★";
+      star.style.left = pos.x + "px";
+      star.style.top = pos.y + "px";
 
-    starsData.forEach((item, index) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "star-btn";
-      btn.style.left = item.left;
-      btn.style.top = item.top;
-      btn.innerHTML = starSvg;
-      btn.setAttribute("aria-label", `نجمة ${index + 1}`);
-
-      btn.addEventListener("click", () => {
-        if (!litSet.has(index)) {
-          litSet.add(index);
-          btn.classList.add("lit");
-          counterText.textContent = `${litSet.size} من ${starsData.length}`;
-          starMessage.textContent = item.msg;
-          updateHints();
-
-          if (litSet.size === starsData.length) {
-            heartFill.classList.add("show");
-            setTimeout(() => {
-              starMessage.style.display = "none";
-              finaleBox.classList.add("show");
-            }, 900);
-          }
-        } else {
-          starMessage.textContent = item.msg;
+      star.addEventListener("click", () => {
+        if (!star.classList.contains("lit")) {
+          star.classList.add("lit");
+          litCount++;
+          updateUI();
         }
       });
 
-      buttons.push(btn);
-      heartSky.appendChild(btn);
+      heartBox.appendChild(star);
     });
 
-    updateHints();
+    function updateUI() {
+      document.getElementById("counter").textContent = `${litCount} من 10`;
+      const msgEl = document.getElementById("messageText");
+      msgEl.style.opacity = 0;
+      setTimeout(() => {
+        msgEl.textContent = messages[litCount - 1];
+        msgEl.style.opacity = 1;
+      }, 150);
 
-    document.querySelectorAll(".answer-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        finaleBox.classList.remove("show");
-        finalWish.classList.add("show");
-      });
-    });
+      if (litCount === 10) {
+        document.getElementById("heartPolygon").classList.add("completed");
+        setTimeout(() => {
+          document.getElementById("finalSection").classList.add("show");
+        }, 600);
+      }
+    }
+
+    function showFinalAnswer() {
+      document.getElementById("questionArea").style.display = "none";
+      document.getElementById("finalAnswer").style.display = "block";
+    }
   </script>
 </body>
 </html>
