@@ -91,19 +91,19 @@
 <section id="s1" class="screen active">
   <div class="big-icon">💌</div>
   <div class="name">ملك</div>
-  <div class="glow-title">أكو شي مستنياكي هنا</div>
-  <div class="sub">اكتبي السنة اللي جايين عليها</div>
+  <div class="glow-title">في حاجة مستنياكي هنا</div>
+  <div class="sub">اكتب السنة اللي جايين عليها</div>
   <input type="text" id="passwordInput" class="pass-input" placeholder="••••" inputmode="numeric" />
   <button class="btn" id="unlockBtn" type="button">افتحي الرسالة 💌</button>
   <div id="errorMsg" class="error-msg"></div>
 </section>
 
 <section id="s2" class="screen">
-  <div class="glow-title">أكو هدية مستنياكي يا ملك 🎁</div>
+  <div class="glow-title">في هدية مستنياكي يا ملك 🎁</div>
   <div class="gift" id="gift">🎁</div>
-  <div class="sub" id="giftHint">دوسي على الهدية وافتحيها</div>
-  <div class="gift-msg" id="giftMsg">الهدية إنتِ يا ملك…<br>إنتِ أحلى شي صار بحياتي ❤️</div>
-  <button class="btn" id="toStars" type="button" style="display:none">كمّلي وياي ✨</button>
+  <div class="sub" id="giftHint">دوسي على الهدية تفتحيها</div>
+  <div class="gift-msg" id="giftMsg">الهدية إنتي يا ملك…<br>إنتي أحلى حاجة حصلتلي ❤️</div>
+  <button class="btn" id="toStars" type="button" style="display:none">كمّلي معايا ✨</button>
 </section>
 
 <section id="s3" class="screen">
@@ -115,10 +115,10 @@
       <polygon id="heartPolygon" class="heart-shape" points="150,70 198,35 245,48 265,102 225,175 150,235 75,175 35,102 55,48 102,35" />
     </svg>
   </div>
-  <div class="message-text" id="messageText">دوسي على أي نجمة تنوّريها ✨</div>
+  <div class="message-text" id="messageText">دوسي على أي نجمة عشان تنوّريها ✨</div>
   <div class="finale" id="finale">
-    <div class="finale-title">كلشي حلو بدنياي<br>يشبهك يا ملك ❤️</div>
-    <div class="sub">نكمّل حكايتنا سوا؟</div>
+    <div class="finale-title">كل حاجة حلوة في الدنيا<br>بتشبهك يا ملك ❤️</div>
+    <div class="sub">نكمّل الحكاية سوا؟</div>
     <div class="choice-btns">
       <button class="btn answer-btn" type="button">أكيد ❤️</button>
       <button class="btn answer-btn" type="button">طبعاً ✨</button>
@@ -130,11 +130,11 @@
   <div class="heart-rain" id="heartRain"></div>
   <div class="name">ملك</div>
   <div class="letter">
-    يا ملك، إنتِ كلشي حلو بدنيتي.<br>
-    وجودك بحياتي يسهّل كلشي، وإنتِ أول فرحتي وآخر أمنيتي.<br>
-    إنتِ بقلبي بمكان محد يقدر يوصله… ولو يخيّروني ألف مرة، أختارك إنتِ ❤️
+    يا ملك، إنتي الجزء الحلو من هالدنيا.<br>
+    معاكي كل شي بيصير أهون، وإنتي أول فرحتي وآخر أمنياتي.<br>
+    إنتي بقلبي بمكان ما حدا بيوصله… ولو خيّروني ألف مرة، بختارك إنتي ❤️
   </div>
-  <div class="glow-title" style="font-size:1.35rem">أحبك يا ملك<br>وكل يوم وياك أحلى من اللي قبله ❤️</div>
+  <div class="glow-title" style="font-size:1.35rem">بحبك يا ملك<br>وكل يوم معاكي أحلى من اللي قبله ❤️</div>
   <div class="badge" id="countdown"></div>
 </section>
 
@@ -173,7 +173,7 @@
       errorMsg.textContent = "";
       show("s2");
     } else {
-      errorMsg.textContent = "جرّبي السنة الجديدة (2027) 💌";
+      errorMsg.textContent = "جرّبي السنة اللي جايين عليها (2027) 💌";
     }
   }
   document.getElementById("unlockBtn").addEventListener("click", unlock);
@@ -198,16 +198,16 @@
     { x: 55, y: 48 }, { x: 102, y: 35 }
   ];
   const messages = [
-    "إنتِ كلشي حلو بدنيتي.",
-    "وجودك بحياتي يسهّل كلشي.",
-    "إنتِ أول فرحتي وآخر أمنيتي.",
-    "لو يخيّروني ألف مرة، أختارك إنتِ.",
-    "إنتِ بقلبي بمكان محد يقدر يوصله.",
-    "أحبك حب ما يوصفه كلام.",
-    "ضحكتك أحلى صوت أسمعه بيومي.",
-    "وياك حسّيت إني لكيت مكاني الصحيح.",
-    "كلشي حلو بحياتي صار أحلى من يوم عرفتِك.",
-    "ولو ترجع الدنيا من الأول، أختارك إنتِ كل مرة."
+    "إنتي الجزء الحلو من هالدنيا.",
+    "معاكي كل شي بيصير أهون.",
+    "يا أول فرحتي وآخر أمنياتي.",
+    "لو خيّروني ألف مرة، بختارك إنتي.",
+    "إنتي بقلبي بمكان ما حدا بيوصله.",
+    "بحبك بحب كبير ما بيوصفه كلام.",
+    "ضحكتك أحلى صوت بسمعه كل يوم.",
+    "معاكي بحس إني لقيت مكاني الصح.",
+    "كل شي حلو في حياتي صار أحلى من يوم ما عرفتك.",
+    "ولو رجعت الدنيا من الأول، هختارك إنتي كل مرة."
   ];
 
   const heartBox = document.getElementById("heartBox");
@@ -274,7 +274,7 @@
       }
       const days = Math.ceil((new Date("2027-01-01T00:00:00") - new Date()) / 86400000);
       const cd = document.getElementById("countdown");
-      if (days > 0) cd.textContent = "باقي " + days + " يوم على 2027 ⏳";
+      if (days > 0) cd.textContent = "فاضل " + days + " يوم على 2027 ⏳";
       else cd.textContent = "وصلنا 2027 🎉";
     });
   });
