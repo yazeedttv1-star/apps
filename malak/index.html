@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ملك ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+  body{
+    min-height:100vh;color:#fff;text-align:center;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,120,170,.32) 0%, rgba(24,4,16,0) 58%),
+      radial-gradient(120% 80% at 50% 100%, rgba(120,60,190,.40) 0%, rgba(13,11,31,0) 62%),
+      linear-gradient(180deg,#180410 0%,#3b0d24 48%,#0d0b1f 100%);
+    display:flex;align-items:center;justify-content:center;overflow-x:hidden;position:relative;
+  }
+  .spark-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .spark{position:absolute;top:-24px;color:rgba(255,225,190,.9);animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(108vh) rotate(360deg)}}
+  .glow-bar{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-around;padding:8px 2px;z-index:3;pointer-events:none}
+  .bulb{width:10px;height:10px;border-radius:50%;animation:glow 1.6s infinite alternate}
+  .bulb:nth-child(4n+1){background:#ff8fb1;box-shadow:0 0 14px #ff8fb1}
+  .bulb:nth-child(4n+2){background:#ffd9a0;box-shadow:0 0 14px #ffd9a0;animation-delay:.4s}
+  .bulb:nth-child(4n+3){background:#c79bff;box-shadow:0 0 14px #c79bff;animation-delay:.8s}
+  .bulb:nth-child(4n+4){background:#fff;box-shadow:0 0 14px #fff;animation-delay:1.2s}
+  @keyframes glow{from{opacity:.35;transform:scale(.85)}to{opacity:1;transform:scale(1.18)}}
+
+  .screen{
+    width:100%;max-width:420px;min-height:100vh;display:none;flex-direction:column;
+    align-items:center;justify-content:center;gap:18px;padding:64px 20px 40px;position:relative;z-index:2;
+  }
+  .screen.active{display:flex;animation:fadeIn .7s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .glow-title{font-size:1.75rem;font-weight:800;line-height:1.55;color:#ffe4c4;text-shadow:0 0 18px rgba(255,180,200,.45)}
+  .sub{font-size:1rem;color:#ffd3e2;line-height:1.8}
+  .big-icon{font-size:5rem;filter:drop-shadow(0 0 26px rgba(255,140,180,.65));animation:float 3s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .pass-input{
+    width:250px;padding:13px 20px;border-radius:32px;border:2px solid #ffd9a0;outline:none;
+    font-size:20px;text-align:center;letter-spacing:4px;background:rgba(255,255,255,.96);color:#5a1030;
+    box-shadow:0 8px 26px rgba(0,0,0,.45)
+  }
+  .btn{
+    background:linear-gradient(135deg,#e2477f,#8c1c4d);color:#fff4ea;border:2px solid #ffd9a0;
+    padding:12px 30px;border-radius:32px;font-size:1rem;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 26px rgba(214,40,110,.45);transition:transform .16s ease,box-shadow .2s ease;
+    -webkit-appearance:none;appearance:none
+  }
+  .btn:active{transform:scale(.96)}
+  .error-msg{color:#ffd9a0;font-size:.85rem;min-height:20px}
+
+  .gift{font-size:6rem;cursor:pointer;filter:drop-shadow(0 0 24px rgba(255,180,200,.6));animation:shake 2.4s ease-in-out infinite;transition:transform .3s}
+  @keyframes shake{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-7deg)}94%{transform:rotate(7deg)}97%{transform:rotate(-4deg)}}
+  .gift.opened{animation:none;transform:scale(1.15)}
+  .gift-msg{display:none;font-size:1.25rem;font-weight:800;color:#ffe4c4;line-height:1.7;max-width:320px}
+  .gift-msg.show{display:block;animation:fadeIn .8s ease}
+
+  .heart-box{position:relative;width:320px;height:290px;margin:2px auto}
+  .center-heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-45%);font-size:56px;opacity:.22;transition:all 1s ease;pointer-events:none}
+  .center-heart.completed{opacity:1;transform:translate(-50%,-48%) scale(1.18);filter:drop-shadow(0 0 22px rgba(255,140,180,.9))}
+  .heart-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .heart-shape{fill:rgba(226,71,127,0);stroke:rgba(255,217,160,0);stroke-width:2.5;transition:fill 1.2s ease,stroke 1.2s ease}
+  .heart-shape.completed{fill:rgba(226,71,127,.42);stroke:#ffd9a0;filter:drop-shadow(0 0 12px rgba(255,143,177,.8))}
+  .star{position:absolute;transform:translate(-50%,-50%);font-size:27px;color:rgba(255,255,255,.45);cursor:pointer;transition:transform .3s,color .4s,text-shadow .4s}
+  .star.next-hint:not(.lit){animation:twinkle 1.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{color:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(1)}50%{color:#ffd9a0;transform:translate(-50%,-50%) scale(1.2)}}
+  .star.lit{color:#ffd9a0;text-shadow:0 0 12px #ffd9a0,0 0 26px #ff8fb1;transform:translate(-50%,-50%) scale(1.14)}
+  .counter{font-size:.95rem;color:#ffd3e2;letter-spacing:1px}
+  .message-text{font-size:1.1rem;font-weight:700;color:#fff4ea;min-height:70px;line-height:1.75;padding:0 6px;transition:opacity .35s ease}
+
+  .finale{display:none;flex-direction:column;align-items:center;gap:14px}
+  .finale.show{display:flex;animation:fadeIn .7s ease}
+  .finale-title{font-size:1.4rem;font-weight:800;color:#ffe4c4;line-height:1.55}
+  .choice-btns{display:flex;gap:14px}
+
+  .letter{max-width:360px;background:rgba(255,255,255,.06);border:1px solid rgba(255,217,160,.35);border-radius:22px;padding:22px 18px;line-height:2;font-size:1.02rem;color:#fff4ea;backdrop-filter:blur(4px)}
+  .heart-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+  .rain-heart{position:absolute;top:-30px;font-size:16px;opacity:.9;animation:rainDown linear infinite}
+  @keyframes rainDown{to{transform:translateY(110vh)}}
+  .badge{font-size:.9rem;color:#ffd3e2;opacity:.9}
+  .name{font-size:2.6rem;font-weight:800;background:linear-gradient(135deg,#ffd9a0,#ff8fb1,#c79bff);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+</style>
+</head>
+<body>
+<div class="glow-bar" id="glowBar"></div>
+<div class="spark-layer" id="sparkLayer"></div>
+
+<section id="s1" class="screen active">
+  <div class="big-icon">💌</div>
+  <div class="name">ملك</div>
+  <div class="glow-title">في حاجة مستنياكي هنا</div>
+  <div class="sub">اكتب السنة اللي جايين عليها</div>
+  <input type="text" id="passwordInput" class="pass-input" placeholder="••••" inputmode="numeric" />
+  <button class="btn" id="unlockBtn" type="button">افتحي الرسالة 💌</button>
+  <div id="errorMsg" class="error-msg"></div>
+</section>
+
+<section id="s2" class="screen">
+  <div class="glow-title">في هدية مستنياكي يا ملك 🎁</div>
+  <div class="gift" id="gift">🎁</div>
+  <div class="sub" id="giftHint">دوسي على الهدية تفتحيها</div>
+  <div class="gift-msg" id="giftMsg">الهدية إنتي يا ملك…<br>إنتي أحلى حاجة حصلتلي ❤️</div>
+  <button class="btn" id="toStars" type="button" style="display:none">كمّلي معايا ✨</button>
+</section>
+
+<section id="s3" class="screen">
+  <div class="glow-title">نوّري القلب كله ✨</div>
+  <div class="counter" id="counter">0 من 10</div>
+  <div class="heart-box" id="heartBox">
+    <div id="centerHeart" class="center-heart">❤️</div>
+    <svg class="heart-svg" viewBox="0 0 300 270">
+      <polygon id="heartPolygon" class="heart-shape" points="150,70 198,35 245,48 265,102 225,175 150,235 75,175 35,102 55,48 102,35" />
+    </svg>
+  </div>
+  <div class="message-text" id="messageText">دوسي على أي نجمة عشان تنوّريها ✨</div>
+  <div class="finale" id="finale">
+    <div class="finale-title">كل حاجة حلوة في الدنيا<br>بتشبهك يا ملك ❤️</div>
+    <div class="sub">نكمّل الحكاية سوا؟</div>
+    <div class="choice-btns">
+      <button class="btn answer-btn" type="button">أكيد ❤️</button>
+      <button class="btn answer-btn" type="button">طبعاً ✨</button>
+    </div>
+  </div>
+</section>
+
+<section id="s4" class="screen">
+  <div class="heart-rain" id="heartRain"></div>
+  <div class="name">ملك</div>
+  <div class="letter">
+    يا ملك، إنتي الجزء الحلو من هالدنيا.<br>
+    معاكي كل شي بيصير أهون، وإنتي أول فرحتي وآخر أمنياتي.<br>
+    إنتي بقلبي بمكان ما حدا بيوصله… ولو خيّروني ألف مرة، بختارك إنتي ❤️
+  </div>
+  <div class="glow-title" style="font-size:1.35rem">بحبك يا ملك<br>وكل يوم معاكي أحلى من اللي قبله ❤️</div>
+  <div class="badge" id="countdown"></div>
+</section>
+
+<script>
+  const SECRET_CODE = "2027";
+
+  const glowBar = document.getElementById("glowBar");
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement("div");
+    b.className = "bulb";
+    glowBar.appendChild(b);
+  }
+
+  const sparkLayer = document.getElementById("sparkLayer");
+  for (let i = 0; i < 32; i++) {
+    const s = document.createElement("div");
+    s.className = "spark";
+    s.textContent = "✨";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (Math.random() * 10 + 8) + "px";
+    s.style.animationDuration = (Math.random() * 5 + 6) + "s";
+    s.style.animationDelay = (Math.random() * 6) + "s";
+    sparkLayer.appendChild(s);
+  }
+
+  function show(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  const passwordInput = document.getElementById("passwordInput");
+  const errorMsg = document.getElementById("errorMsg");
+  function unlock() {
+    if (passwordInput.value.trim() === SECRET_CODE) {
+      errorMsg.textContent = "";
+      show("s2");
+    } else {
+      errorMsg.textContent = "جرّبي السنة اللي جايين عليها (2027) 💌";
+    }
+  }
+  document.getElementById("unlockBtn").addEventListener("click", unlock);
+  passwordInput.addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+
+  const gift = document.getElementById("gift");
+  const giftMsg = document.getElementById("giftMsg");
+  const giftHint = document.getElementById("giftHint");
+  const toStars = document.getElementById("toStars");
+  gift.addEventListener("click", () => {
+    gift.classList.add("opened");
+    gift.textContent = "💝";
+    giftHint.style.display = "none";
+    giftMsg.classList.add("show");
+    toStars.style.display = "inline-block";
+  });
+  toStars.addEventListener("click", () => show("s3"));
+
+  const starPositions = [
+    { x: 150, y: 70 }, { x: 198, y: 35 }, { x: 245, y: 48 }, { x: 265, y: 102 },
+    { x: 225, y: 175 }, { x: 150, y: 235 }, { x: 75, y: 175 }, { x: 35, y: 102 },
+    { x: 55, y: 48 }, { x: 102, y: 35 }
+  ];
+  const messages = [
+    "إنتي الجزء الحلو من هالدنيا.",
+    "معاكي كل شي بيصير أهون.",
+    "يا أول فرحتي وآخر أمنياتي.",
+    "لو خيّروني ألف مرة، بختارك إنتي.",
+    "إنتي بقلبي بمكان ما حدا بيوصله.",
+    "بحبك بحب كبير ما بيوصفه كلام.",
+    "ضحكتك أحلى صوت بسمعه كل يوم.",
+    "معاكي بحس إني لقيت مكاني الصح.",
+    "كل شي حلو في حياتي صار أحلى من يوم ما عرفتك.",
+    "ولو رجعت الدنيا من الأول، هختارك إنتي كل مرة."
+  ];
+
+  const heartBox = document.getElementById("heartBox");
+  const counter = document.getElementById("counter");
+  const messageText = document.getElementById("messageText");
+  const finale = document.getElementById("finale");
+  const litSet = new Set();
+  const buttons = [];
+
+  function updateHints() {
+    buttons.forEach((btn, idx) => btn.classList.toggle("next-hint", idx === litSet.size));
+  }
+
+  starPositions.forEach((pos, index) => {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = "★";
+    star.style.left = pos.x + "px";
+    star.style.top = pos.y + "px";
+    star.addEventListener("click", () => {
+      if (!litSet.has(index)) {
+        litSet.add(index);
+        star.classList.add("lit");
+        counter.textContent = litSet.size + " من 10";
+        messageText.style.opacity = 0;
+        setTimeout(() => {
+          messageText.textContent = messages[index];
+          messageText.style.opacity = 1;
+        }, 140);
+        updateHints();
+        if (litSet.size === 10) {
+          document.getElementById("heartPolygon").classList.add("completed");
+          document.getElementById("centerHeart").classList.add("completed");
+          setTimeout(() => {
+            messageText.style.display = "none";
+            finale.classList.add("show");
+          }, 800);
+        }
+      } else {
+        messageText.textContent = messages[index];
+      }
+    });
+    buttons.push(star);
+    heartBox.appendChild(star);
+  });
+  updateHints();
+
+  document.querySelectorAll(".answer-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      show("s4");
+      const rain = document.getElementById("heartRain");
+      if (!rain.childElementCount) {
+        const shapes = ["❤️","💛","✨","💗","💫"];
+        for (let i = 0; i < 26; i++) {
+          const h = document.createElement("div");
+          h.className = "rain-heart";
+          h.textContent = shapes[i % shapes.length];
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.fontSize = (Math.random() * 14 + 12) + "px";
+          h.style.animationDuration = (Math.random() * 4 + 5) + "s";
+          h.style.animationDelay = (Math.random() * 4) + "s";
+          rain.appendChild(h);
+        }
+      }
+      const days = Math.ceil((new Date("2027-01-01T00:00:00") - new Date()) / 86400000);
+      const cd = document.getElementById("countdown");
+      if (days > 0) cd.textContent = "فاضل " + days + " يوم على 2027 ⏳";
+      else cd.textContent = "وصلنا 2027 🎉";
+    });
+  });
+</script>
+</body>
+</html>
