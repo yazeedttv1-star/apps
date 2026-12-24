@@ -282,7 +282,7 @@
         class="password-input"
         type="password"
         inputmode="numeric"
-        placeholder="كلمة السر"
+        placeholder="الباسورد"
         autocomplete="off"
       />
       <button id="unlockBtn" class="btn-gold" type="button">افتحي السما</button>
@@ -309,11 +309,11 @@
     </div>
 
     <div class="message-area">
-      <p id="starMessage" class="star-message">دوسي عالنجوم يا الهدى حتى تنوّري السما ✨</p>
+      <p id="starMessage" class="star-message">دوسي على النجوم يا الهدى حتى تنوّري السما ✨</p>
 
       <div id="finaleBox" class="finale-box">
-        <div class="finale-sub">ولو يرجع الزمن، أختارج مرة ثانية يا الهدى</div>
-        <div class="finale-question">من بين كل النجوم، اخترتچ إنتي يا الهدى ❤️<br />نقضي سنة 2027 سوا؟</div>
+        <div class="finale-sub">ولو يرجع الزمن، أختارچ مرة ثانية يا الهدى</div>
+        <div class="finale-question">من بين كل النجوم، اخترتچ إنتي يا الهدى ❤️<br />سنة 2027 إلنا سوا؟</div>
         <div class="choices">
           <button class="btn-gold answer-btn" type="button">أكيد</button>
           <button class="btn-gold answer-btn" type="button">طبعًا</button>
@@ -329,16 +329,16 @@
 
     // إحداثيات 10 نجوم على شكل قلب (نسب مئوية داخل .heart-sky)
     const starsData = [
-      { left: "50%", top: "24%", msg: "أول مرة حچينا يا الهدى، ما چنت أدري إنچ راح تصيرين يومي كله" },
-      { left: "66%", top: "14%", msg: "ضحكتچ يا الهدى تخلّي أي يوم تعبان أحلى" },
-      { left: "82%", top: "23%", msg: "أحب إنچ تتذكرين تفاصيلي الصغيرة يا الهدى" },
+      { left: "50%", top: "24%", msg: "أول مرة حچينا يا الهدى، ما كنت أدري إنچ راح تصيرين يومي كله" },
+      { left: "66%", top: "14%", msg: "ضحكتچ يا الهدى تصلّح أي يوم وحش" },
+      { left: "82%", top: "23%", msg: "أحب إنچ تحفظين تفاصيلِي الصغيرة يا الهدى" },
       { left: "88%", top: "44%", msg: "حتى سكوتنا سوا حلو يا الهدى" },
       { left: "76%", top: "64%", msg: "إنتي أول وحدة أريد أحچيلها يا الهدى" },
-      { left: "50%", top: "88%", msg: "وياچ يا الهدى أحس روحي ببيتي" },
-      { left: "24%", top: "64%", msg: "هوشاتنا تخلص، بس إحنا لا يا الهدى" },
-      { left: "12%", top: "44%", msg: "بعدني أفرح لمن أشوف اسمچ يطلع بالتلفون يا الهدى" },
+      { left: "50%", top: "88%", msg: "وياچ يا الهدى أحس إني ببيتي" },
+      { left: "24%", top: "64%", msg: "خناقاتنا تخلص، وإحنا لا يا الهدى" },
+      { left: "12%", top: "44%", msg: "بعد أفرح لما اسمچ يطلع على موبايلي يا الهدى" },
       { left: "18%", top: "23%", msg: "أريد أسوي وياچ ذكريات أكثر يا الهدى" },
-      { left: "34%", top: "14%", msg: "ولو يرجع الزمن، أختارج مرة ثانية يا الهدى" }
+      { left: "34%", top: "14%", msg: "ولو يرجع الزمن، أختارچ مرة ثانية يا الهدى" }
     ];
 
     const starSvg = `
@@ -369,7 +369,7 @@
         lockScreen.classList.remove("active");
         skyScreen.classList.add("active");
       } else {
-        errorMsg.textContent = "كلمة السر غلط، جرّبي مرة ثانية";
+        errorMsg.textContent = "الباسورد غلط، جرّبي مرة ثانية";
       }
     }
 
