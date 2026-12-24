@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 FM — من هبة إلى عبدو</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --panel: #151924;
+      --panel-2: #1d2333;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --amber: #ffb703;
+      --amber-glow: rgba(255, 183, 3, 0.35);
+      --teal: #2ec4b6;
+      --rose: #ff5c77;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 183, 3, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+    .radio-shell {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 30px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); letter-spacing: 0.5px; margin-bottom: 16px;
+    }
+    .led { display: inline-flex; align-items: center; gap: 7px; color: var(--amber); font-weight: 700; }
+    .led::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--amber); box-shadow: 0 0 10px var(--amber);
+    }
+    .screen { display: none; flex-direction: column; gap: 16px; }
+    .screen.active { display: flex; animation: fade 0.35s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .lock-card {
+      background: #0d1017; border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 22px; padding: 26px 18px; text-align: center;
+    }
+    .lock-card h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .lock-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .pass-input {
+      width: 100%; padding: 13px 16px; border-radius: 14px;
+      border: 1px solid rgba(255, 183, 3, 0.35); background: #141925; color: var(--amber);
+      font-size: 1.2rem; font-weight: 800; text-align: center; letter-spacing: 4px; outline: none;
+    }
+    .btn {
+      border: none; border-radius: 15px; padding: 13px 16px; font-size: 0.98rem;
+      font-weight: 800; cursor: pointer; transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-amber { background: var(--amber); color: #16130b; box-shadow: 0 10px 25px var(--amber-glow); }
+    .btn-soft { background: rgba(255, 255, 255, 0.08); color: var(--text); }
+    .err { min-height: 20px; color: var(--rose); font-size: 0.88rem; text-align: center; }
+    .display {
+      background: #090c12; border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px; padding: 16px; position: relative; overflow: hidden;
+    }
+    .freq-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .freq-num {
+      font-size: 2rem; font-weight: 900; color: var(--amber);
+      font-variant-numeric: tabular-nums; text-shadow: 0 0 16px var(--amber-glow);
+    }
+    .station-name { font-size: 0.85rem; color: var(--teal); font-weight: 700; }
+    canvas#scope {
+      width: 100%; height: 76px; display: block; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .broadcast-text {
+      margin-top: 12px; min-height: 72px; font-size: 1.08rem; line-height: 1.7;
+      font-weight: 600; color: var(--text);
+    }
+    .dial-box { background: rgba(0, 0, 0, 0.25); border-radius: 18px; padding: 14px; }
+    .dial-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
+    input[type="range"]#dial { width: 100%; accent-color: var(--amber); cursor: pointer; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chips { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+    .chip {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18); transition: all 0.25s ease;
+    }
+    .chip.tuned { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+    .reply-box {
+      display: none; background: rgba(46, 196, 182, 0.12);
+      border: 1px solid rgba(46, 196, 182, 0.35); border-radius: 16px;
+      padding: 14px; text-align: center; font-weight: 700; color: #c7fff8;
+    }
+    .reply-box.show { display: block; animation: fade 0.35s ease; }
+    .confetti-piece {
+      position: fixed; top: -12px; width: 8px; height: 14px; border-radius: 2px;
+      pointer-events: none; animation: fall 2.2s linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="radio-shell">
+    <div class="top-bar">
+      <span>2027 FM • عبدو ← هبة</span>
+      <span class="led">ON AIR</span>
+    </div>
+
+    <section id="lockScreen" class="screen active">
+      <div class="lock-card">
+        <h1>موجة خاصة لعبدو</h1>
+        <p>هبة سابتلك 4 رسائل على ترددات مختلفة. اكتب الباسورد عشان تفتح الراديو.</p>
+      </div>
+      <input id="passInput" class="pass-input" type="password" inputmode="numeric" placeholder="••••" maxlength="6" />
+      <button id="unlockBtn" class="btn btn-amber" type="button">تشغيل الراديو</button>
+      <div id="errMsg" class="err"></div>
+    </section>
+
+    <section id="radioScreen" class="screen">
+      <div class="display">
+        <div class="freq-row">
+          <div class="freq-num" id="freqNum">88.0</div>
+          <div class="station-name" id="stationName">ابحث عن الموجة</div>
+        </div>
+        <canvas id="scope" width="380" height="76"></canvas>
+        <div class="broadcast-text" id="broadcastText">حرّك المؤشر لتحت عشان تلتقط أول رسالة من هبة.</div>
+      </div>
+
+      <div class="dial-box">
+        <div class="dial-labels">
+          <span>88.0</span>
+          <span>94.0</span>
+          <span>101.0</span>
+          <span>107.7</span>
+        </div>
+        <input id="dial" type="range" min="880" max="1077" value="880" step="1" />
+      </div>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="controls">
+        <button id="toneBtn" class="btn btn-soft" type="button">♪ نغمة الموجة</button>
+        <button id="signalBtn" class="btn btn-amber" type="button">أرسل إشارة لهبة</button>
+      </div>
+
+      <div id="replyBox" class="reply-box">
+        وصلت إشارتك يا عبدو 📡 — هبة مستنياك في 2027
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PASSCODE = "2027";
+
+    const stations = [
+      { freq: 91.5, name: "موجة البدايات", note: 261.63, text: "أول حاجة لفتت نظري فيك يا عبدو إنك بتسمع بجد مش بس بترد." },
+      { freq: 96.2, name: "موجة الضحك", note: 329.63, text: "في أيام بتعدي تقيلة، بس جملة واحدة منك بتقلب المود كله." },
+      { freq: 102.4, name: "موجة الثبات", note: 392.0, text: "أكتر حاجة بحترمها فيك إنك وقت الجد بتكون قد الكلمة." },
+      { freq: 106.1, name: "موجة 2027", note: 523.25, text: "السنة الجديدة مش رقم وبس… نفسي تفضل فيها نفس السند والونس. — هبة" }
+    ];
+
+    const lockScreen = document.getElementById("lockScreen");
+    const radioScreen = document.getElementById("radioScreen");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errMsg = document.getElementById("errMsg");
+
+    const dial = document.getElementById("dial");
+    const freqNum = document.getElementById("freqNum");
+    const stationName = document.getElementById("stationName");
+    const broadcastText = document.getElementById("broadcastText");
+    const chipsEl = document.getElementById("chips");
+    const toneBtn = document.getElementById("toneBtn");
+    const signalBtn = document.getElementById("signalBtn");
+    const replyBox = document.getElementById("replyBox");
+
+    const canvas = document.getElementById("scope");
+    const ctx = canvas.getContext("2d");
+
+    const tunedSet = new Set();
+    let activeStation = null;
+    let phase = 0;
+    let audioCtx = null;
+
+    stations.forEach(() => {
+      const d = document.createElement("div");
+      d.className = "chip";
+      chipsEl.appendChild(d);
+    });
+    const chips = [...chipsEl.children];
+
+    function unlock() {
+      if (passInput.value.trim() === PASSCODE) {
+        errMsg.textContent = "";
+        lockScreen.classList.remove("active");
+        radioScreen.classList.add("active");
+        updateDial();
+      } else {
+        errMsg.textContent = "الباسورد غلط، جرّب 2027";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    function playChime(freq = 440) {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.6);
+      } catch (_) {}
+    }
+
+    function updateDial() {
+      const f = Number(dial.value) / 10;
+      freqNum.textContent = f.toFixed(1);
+      const match = stations.find((s) => Math.abs(s.freq - f) <= 0.6);
+      if (match) {
+        stationName.textContent = match.name;
+        broadcastText.textContent = match.text;
+        const idx = stations.indexOf(match);
+        if (!tunedSet.has(idx)) {
+          tunedSet.add(idx);
+          chips[idx].classList.add("tuned");
+          playChime(match.note);
+        }
+        activeStation = match;
+      } else {
+        activeStation = null;
+        stationName.textContent = "تشويش خفيف… كمّل لف";
+        broadcastText.textContent = "قرّب من 91.5 أو 96.2 أو 102.4 أو 106.1";
+      }
+    }
+
+    dial.addEventListener("input", updateDial);
+
+    toneBtn.addEventListener("click", () => {
+      playChime(activeStation ? activeStation.note : 310);
+    });
+
+    function launchConfetti() {
+      const colors = ["#ffb703", "#2ec4b6", "#ff5c77", "#ffffff"];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = 1.6 + Math.random() * 1.4 + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3100);
+      }
+    }
+
+    signalBtn.addEventListener("click", () => {
+      replyBox.classList.add("show");
+      playChime(587.33);
+      launchConfetti();
+    });
+
+    function drawScope() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = activeStation ? "#ffb703" : "rgba(154, 163, 178, 0.55)";
+      ctx.beginPath();
+      const amp = activeStation ? 24 : 8;
+      const freq = activeStation ? 0.055 : 0.18;
+      for (let x = 0; x < canvas.width; x++) {
+        const noise = activeStation ? 0 : (Math.random() - 0.5) * 14;
+        const y = canvas.height / 2 + Math.sin(x * freq + phase) * amp + noise;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      phase += 0.14;
+      requestAnimationFrame(drawScope);
+    }
+
+    drawScope();
+  </script>
+</body>
+</html>
