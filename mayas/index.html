@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>في سما معمولة لنا حنا الاثنين — عبدو</title>
+  <title>في سما معمولة لنا حنا الاثنين — ريماس</title>
   <style>
     * {
       box-sizing: border-box;
@@ -272,7 +272,7 @@
   <!-- شاشة الدخول -->
   <section id="lockScreen" class="screen active">
     <div class="lock-top">
-      <h1 class="title-main">في سما معمولة<br />لنا حنا الاثنين يا عبدو</h1>
+      <h1 class="title-main">في سما معمولة<br />لنا حنا الاثنين يا ريماس</h1>
       <div class="moon">🌙</div>
     </div>
 
@@ -285,7 +285,7 @@
         placeholder="كلمة المرور"
         autocomplete="off"
       />
-      <button id="unlockBtn" class="btn-gold" type="button">افتح السما</button>
+      <button id="unlockBtn" class="btn-gold" type="button">افتحي السما</button>
       <div id="errorMsg" class="error-msg"></div>
     </div>
   </section>
@@ -293,7 +293,7 @@
   <!-- شاشة النجوم -->
   <section id="skyScreen" class="screen">
     <div class="sky-header">
-      <h1>نوّر نجومنا يا عبدو</h1>
+      <h1>نوّري نجومنا يا ريماس</h1>
       <div id="counterText" class="counter">0 من 10</div>
     </div>
 
@@ -309,18 +309,18 @@
     </div>
 
     <div class="message-area">
-      <p id="starMessage" class="star-message">اضغط على النجوم يا عبدو عشان تنوّر السما ✨</p>
+      <p id="starMessage" class="star-message">اضغطي على النجوم يا ريماس عشان تنوّري السما ✨</p>
 
       <div id="finaleBox" class="finale-box">
-        <div class="finale-sub">ولو رجع الزمن، باختارك مرة ثانية يا عبدو</div>
-        <div class="finale-question">من بين كل النجوم، اخترتك أنت يا عبدو ❤️<br />نقضي سنة 2027 سوا؟</div>
+        <div class="finale-sub">ولو رجع الزمن، باختارك مرة ثانية يا ريماس</div>
+        <div class="finale-question">من بين كل النجوم، اخترتك أنتِ يا ريماس ❤️<br />نقضي سنة 2027 سوا؟</div>
         <div class="choices">
           <button class="btn-gold answer-btn" type="button">أكيد</button>
           <button class="btn-gold answer-btn" type="button">طبعًا</button>
         </div>
       </div>
 
-      <div id="finalWish" class="final-wish">كل سنة وحنا سوا يا عبدو ❤️</div>
+      <div id="finalWish" class="final-wish">كل سنة وحنا سوا يا ريماس ❤️</div>
     </div>
   </section>
 
@@ -329,16 +329,16 @@
 
     // إحداثيات 10 نجوم على شكل قلب (نسب مئوية داخل .heart-sky)
     const starsData = [
-      { left: "50%", top: "24%", msg: "أول مرة تكلمنا يا عبدو، ما كنت أدري إنك بتصير يومي كله" },
-      { left: "66%", top: "14%", msg: "ضحكتك يا عبدو تعدّل أي يوم شين" },
-      { left: "82%", top: "23%", msg: "أحب إنك ما تنسى تفاصيلي الصغيرة يا عبدو" },
-      { left: "88%", top: "44%", msg: "حتى سكوتنا سوا حلو يا عبدو" },
-      { left: "76%", top: "64%", msg: "أنت أول شخص أبي أحكي له يا عبدو" },
-      { left: "50%", top: "88%", msg: "معك يا عبدو أحس إني ببيتي" },
-      { left: "24%", top: "64%", msg: "زعلنا يروح، وحنا نبقى سوا يا عبدو" },
-      { left: "12%", top: "44%", msg: "للحين أفرح إذا شفت اسمك يطلع على جوالي يا عبدو" },
-      { left: "18%", top: "23%", msg: "أبي أعيش معك ذكريات أكثر يا عبدو" },
-      { left: "34%", top: "14%", msg: "ولو رجع الزمن، باختارك مرة ثانية يا عبدو" }
+      { left: "50%", top: "24%", msg: "أول مرة تكلمنا يا ريماس، ما كنت أدري إنك بتصيرين يومي كله" },
+      { left: "66%", top: "14%", msg: "ضحكتك يا ريماس تعدّل أي يوم شين" },
+      { left: "82%", top: "23%", msg: "أحب إنك ما تنسين تفاصيلي الصغيرة يا ريماس" },
+      { left: "88%", top: "44%", msg: "حتى سكوتنا سوا حلو يا ريماس" },
+      { left: "76%", top: "64%", msg: "أنتِ أول شخص أبي أحكي له يا ريماس" },
+      { left: "50%", top: "88%", msg: "معك يا ريماس أحس إني ببيتي" },
+      { left: "24%", top: "64%", msg: "زعلنا يروح، وحنا نبقى سوا يا ريماس" },
+      { left: "12%", top: "44%", msg: "للحين أفرح إذا شفت اسمك يطلع على جوالي يا ريماس" },
+      { left: "18%", top: "23%", msg: "أبي أعيش معك ذكريات أكثر يا ريماس" },
+      { left: "34%", top: "14%", msg: "ولو رجع الزمن، باختارك مرة ثانية يا ريماس" }
     ];
 
     const starSvg = `
@@ -369,7 +369,7 @@
         lockScreen.classList.remove("active");
         skyScreen.classList.add("active");
       } else {
-        errorMsg.textContent = "كلمة المرور غلط، جرّب مرة ثانية";
+        errorMsg.textContent = "كلمة المرور غلط، جرّبي مرة ثانية";
       }
     }
 
