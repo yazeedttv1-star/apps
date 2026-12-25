@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>في سما معمولة لينا إحنا الاتنين</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #f8fafc;
+      background: linear-gradient(180deg, #0b0718 0%, #1d123b 52%, #4c1d4f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 430px;
+      min-height: 82vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 24px;
+      padding: 18px 8px;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeIn 0.45s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lock-top {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .title-main {
+      font-size: 1.65rem;
+      line-height: 1.5;
+      font-weight: 800;
+    }
+
+    .moon {
+      font-size: 4.2rem;
+      filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.55));
+      user-select: none;
+    }
+
+    .lock-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .password-input {
+      width: 82%;
+      max-width: 290px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: #f8fafc;
+      color: #1e1b4b;
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+    }
+
+    .password-input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1e1b4b;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 34px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.96);
+    }
+
+    .error-msg {
+      min-height: 24px;
+      color: #fda4af;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .sky-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sky-header h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+    }
+
+    .counter {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      opacity: 0.92;
+    }
+
+    .heart-sky {
+      position: relative;
+      width: 330px;
+      height: 310px;
+      margin: 6px auto;
+    }
+
+    .heart-fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .heart-fill.show {
+      opacity: 1;
+    }
+
+    .star-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .star-btn svg {
+      width: 42px;
+      height: 42px;
+      fill: rgba(255, 255, 255, 0.22);
+      stroke: rgba(255, 255, 255, 0.35);
+      stroke-width: 1.4;
+      transition: fill 0.35s ease, filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .star-btn.lit svg {
+      fill: #fbbf24;
+      stroke: #fde68a;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95));
+      transform: scale(1.12);
+    }
+
+    .star-btn.next-hint:not(.lit) svg {
+      animation: pulseStar 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.35)); }
+      50% { transform: scale(1.14); filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.8)); }
+    }
+
+    .message-area {
+      min-height: 145px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 8px;
+    }
+
+    .star-message {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .finale-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .finale-box.show {
+      display: flex;
+    }
+
+    .finale-sub {
+      font-size: 1.05rem;
+      color: #fde68a;
+    }
+
+    .finale-question {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .choices {
+      display: flex;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .final-wish {
+      display: none;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .final-wish.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <section id="lockScreen" class="screen active">
+    <div class="lock-top">
+      <h1 class="title-main">في سما معمولة<br />عشانك يا حازم</h1>
+      <div class="moon">🌙</div>
+    </div>
+
+    <div class="lock-box">
+      <input
+        id="passwordInput"
+        class="password-input"
+        type="password"
+        inputmode="numeric"
+        placeholder="الباسورد"
+        autocomplete="off"
+      />
+      <button id="unlockBtn" class="btn-gold" type="button">افتح السما</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+  </section>
+
+  <section id="skyScreen" class="screen">
+    <div class="sky-header">
+      <h1>نوّر نجومك يا حازم</h1>
+      <div id="counterText" class="counter">0 من 10</div>
+    </div>
+
+    <div id="heartSky" class="heart-sky">
+      <svg class="heart-fill" id="heartFill" viewBox="0 0 330 310">
+        <path
+          d="M165 276 C165 276 42 195 42 108 C42 62 78 34 115 34 C140 34 157 48 165 66 C173 48 190 34 215 34 C252 34 288 62 288 108 C288 195 165 276 165 276 Z"
+          fill="rgba(190, 24, 93, 0.34)"
+          stroke="rgba(251, 191, 36, 0.55)"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+
+    <div class="message-area">
+      <p id="starMessage" class="star-message">دوس على النجوم عشان تنوّر السما ✨</p>
+
+      <div id="finaleBox" class="finale-box">
+        <div class="finale-sub">ولو الزمن رجع، هختارك تاني يا حازم</div>
+        <div class="finale-question">من بين كل النجوم، اخترتك إنت ❤️<br />سنة 2027 لينا سوا؟</div>
+        <div class="choices">
+          <button class="btn-gold answer-btn" type="button">أكيد</button>
+          <button class="btn-gold answer-btn" type="button">طبعًا</button>
+        </div>
+      </div>
+
+      <div id="finalWish" class="final-wish">كل سنة وإحنا سوا يا حازم ❤️</div>
+    </div>
+  </section>
+
+  <script>
+    const PASSCODE = "2027";
+    const PERSON_NAME = "حازم";
+
+    const starsData = [
+      { left: "50%", top: "24%", msg: `اول مره اتكلمنا فيها مكنتش عارفه انها هتبقي احلي بدايه لقصة حياتي الجديده` },
+      { left: "66%", top: "14%", msg: `حنيتك وخوفك عليا اللي خلوني احبك` },
+      { left: "82%", top: "23%", msg: `زعلي اللي مبيهونش عليك وبتراضيني حتي لو غلطانه` },
+      { left: "88%", top: "44%", msg: `لما بشوف منك انك عايز تعمل اي حاجة عشان بس تشوفني مبسوطه وفرحانه` },
+      { left: "76%", top: "64%", msg: `بحبك اكتر من اي حاجة في الدنيا` },
+      { left: "50%", top: "88%", msg: `انت جيت خليت لحياتي معني وطعم انت نور حياتي` },
+      { left: "24%", top: "64%", msg: `بتمني اكمل معاك باقي عمري الجاي كله` },
+      { left: "12%", top: "44%", msg: `وجودك بيطمني وبيحسسني بالامان وبحس ان في راجل وسند بجد في ضهري` },
+      { left: "18%", top: "23%", msg: `لو يرجع بيا الزمن تاني مش هتردد اني اختارك انت` },
+      { left: "34%", top: "14%", msg: `عايزاك تعرف اني بحبك وبحب وجودك وكلامك وسكوتك وهزارك وزعلك وحبك ليا وغيرتك عليا وبعشق النفس اللي بتتنفسه` }
+    ];
+
+    const starSvg = `
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/>
+      </svg>
+    `;
+
+    const lockScreen = document.getElementById("lockScreen");
+    const skyScreen = document.getElementById("skyScreen");
+    const passwordInput = document.getElementById("passwordInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    const heartSky = document.getElementById("heartSky");
+    const heartFill = document.getElementById("heartFill");
+    const counterText = document.getElementById("counterText");
+    const starMessage = document.getElementById("starMessage");
+    const finaleBox = document.getElementById("finaleBox");
+    const finalWish = document.getElementById("finalWish");
+
+    const litSet = new Set();
+    const buttons = [];
+
+    function unlock() {
+      if (passwordInput.value.trim() === PASSCODE) {
+        errorMsg.textContent = "";
+        lockScreen.classList.remove("active");
+        skyScreen.classList.add("active");
+      } else {
+        errorMsg.textContent = "الباسورد غلط، جرّب تاني";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    passwordInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+
+    function updateHints() {
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("next-hint", idx === litSet.size);
+      });
+    }
+
+    starsData.forEach((item, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "star-btn";
+      btn.style.left = item.left;
+      btn.style.top = item.top;
+      btn.innerHTML = starSvg;
+      btn.setAttribute("aria-label", `نجمة ${index + 1}`);
+
+      btn.addEventListener("click", () => {
+        if (!litSet.has(index)) {
+          litSet.add(index);
+          btn.classList.add("lit");
+          counterText.textContent = `${litSet.size} من ${starsData.length}`;
+          starMessage.textContent = item.msg;
+          updateHints();
+
+          if (litSet.size === starsData.length) {
+            heartFill.classList.add("show");
+            setTimeout(() => {
+              starMessage.style.display = "none";
+              finaleBox.classList.add("show");
+            }, 900);
+          }
+        } else {
+          starMessage.textContent = item.msg;
+        }
+      });
+
+      buttons.push(btn);
+      heartSky.appendChild(btn);
+    });
+
+    updateHints();
+
+    document.querySelectorAll(".answer-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        finaleBox.classList.remove("show");
+        finalWish.classList.add("show");
+      });
+    });
+  </script>
+</body>
+</html>
